@@ -1,0 +1,127 @@
+{
+  "project_title": "國立臺南大學資訊工程學系 60 秒形象宣傳影片",
+  "voice_tone": "clear, positive, practical, truthful, grounded",
+  "estimated_total_seconds": 60,
+  "scenes": [
+    {
+      "scene_id": 1,
+      "time_range": "0-4s",
+      "scene_goal": "Hook and Brand Identity",
+      "narration": "歡迎來到國立臺南大學資訊工程學系。",
+      "subtitle": "國立臺南大學資訊工程學系",
+      "estimated_seconds": 4
+    },
+    {
+      "scene_id": 2,
+      "time_range": "4-8s",
+      "scene_goal": "Foundational Skills",
+      "narration": "從紮實的程式設計基礎開始，開啟你的科技之路。",
+      "subtitle": "紮實的程式設計基礎",
+      "estimated_seconds": 4
+    },
+    {
+      "scene_id": 3,
+      "time_range": "8-12s",
+      "scene_goal": "AI and Machine Learning",
+      "narration": "探索人工智慧的前沿，定義未來的可能性。",
+      "subtitle": "探索人工智慧前沿",
+      "estimated_seconds": 4
+    },
+    {
+      "scene_id": 4,
+      "time_range": "12-16s",
+      "scene_goal": "Data Science",
+      "narration": "掌握大數據分析，將海量資訊轉化為深刻洞察。",
+      "subtitle": "掌握大數據分析",
+      "estimated_seconds": 4
+    },
+    {
+      "scene_id": 5,
+      "time_range": "16-20s",
+      "scene_goal": "Systems and Networking",
+      "narration": "深入理解電腦系統與網路，打造數位世界的基石。",
+      "subtitle": "深入電腦系統與網路",
+      "estimated_seconds": 4
+    },
+    {
+      "scene_id": 6,
+      "time_range": "20-24s",
+      "scene_goal": "IoT and Hardware",
+      "narration": "透過物聯網技術，將軟體創意轉化為實體應用。",
+      "subtitle": "物聯網：軟硬體整合",
+      "estimated_seconds": 4
+    },
+    {
+      "scene_id": 7,
+      "time_range": "24-28s",
+      "scene_goal": "Image Processing",
+      "narration": "在影像處理中尋找創新，開拓視覺運算的視野。",
+      "subtitle": "影像處理與視覺運算",
+      "estimated_seconds": 4
+    },
+    {
+      "scene_id": 8,
+      "time_range": "28-32s",
+      "scene_goal": "Theory and Practice Balance",
+      "narration": "理論深耕與實務並重，讓知識在應用中昇華。",
+      "subtitle": "理論深耕，實務並重",
+      "estimated_seconds": 4
+    },
+    {
+      "scene_id": 9,
+      "time_range": "32-36s",
+      "scene_goal": "Project Implementation",
+      "narration": "在專題實作中解決真實問題，鍛鍊專業開發能力。",
+      "subtitle": "專題實作，解決問題",
+      "estimated_seconds": 4
+    },
+    {
+      "scene_id": 10,
+      "time_range": "36-40s",
+      "scene_goal": "Learning Environment",
+      "narration": "完善的實驗設備與學習資源，支持你的技術成長。",
+      "subtitle": "現代化學習環境",
+      "estimated_seconds": 4
+    },
+    {
+      "scene_id": 11,
+      "time_range": "40-44s",
+      "scene_goal": "Teamwork",
+      "narration": "與夥伴共同協作，在團隊學習中快速成長。",
+      "subtitle": "團隊合作，共同成長",
+      "estimated_seconds": 4
+    },
+    {
+      "scene_id": 12,
+      "time_range": "44-48s",
+      "scene_goal": "Student Development",
+      "narration": "豐富的發展機會，陪伴你探索多元的個人潛能。",
+      "subtitle": "全方位學生發展",
+      "estimated_seconds": 4
+    },
+    {
+      "scene_id": 13,
+      "time_range": "48-52s",
+      "scene_goal": "Future Readiness",
+      "narration": "為動態的科技產業做好準備，迎接職涯挑戰。",
+      "subtitle": "準備迎接科技職涯",
+      "estimated_seconds": 4
+    },
+    {
+      "scene_id": 14,
+      "time_range": "52-56s",
+      "scene_goal": "Recruitment Call",
+      "narration": "這裡有你想探索的未來，歡迎加入南大資工。",
+      "subtitle": "歡迎加入南大資工",
+      "estimated_seconds": 4
+    },
+    {
+      "scene_id": 15,
+      "time_range": "56-60s",
+      "scene_goal": "Closing and Branding",
+      "narration": "國立臺南大學資訊工程學系，定義你的數位未來。",
+      "subtitle": "國立臺南大學資訊工程學系",
+      "estimated_seconds": 4
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "optimization_questions": [
+    {
+      "question": "Does the narration maintain a grounded tone as requested in the user brief?",
+      "observation": "Phrases such as '定義未來的可能性' (Define future possibilities) and '定義你的數位未來' (Define your digital future) lean towards generic marketing exaggeration rather than the 'practical and truthful' tone explicitly requested.",
+      "suggestion": "Replace hyperbolic 'defining' language with action-oriented, grounded phrasing. For example, change 'Define future possibilities' to 'Explore the application of AI' or 'Build practical solutions for the future'."
+    },
+    {
+      "question": "Is the pacing too fragmented for a 60-second duration?",
+      "observation": "The plan contains 15 distinct scenes, averaging only 4 seconds each. This creates a 'checklist' feel where the viewer is forced to jump between 7 different technical domains (AI, Data, Systems, IoT, etc.) in under 30 seconds, which may feel rushed and disjointed.",
+      "suggestion": "Consolidate related technical domains into 'clusters'. Group AI, Data Science, and Image Processing into one 'Cutting-edge Research' segment to allow for longer, more meaningful visual storytelling."
+    },
+    {
+      "question": "Is there a cohesive narrative thread connecting the technical assets?",
+      "observation": "The visual flow is a sequence of B-roll shots (Drone -> Keyboard -> Graph -> Server). While professional, it lacks a human core, making it feel like a montage of assets rather than a story about the student experience.",
+      "suggestion": "Introduce a 'student journey' thread. Use a recurring student or small group of students appearing across different labs and classrooms to guide the viewer through the department, creating an emotional connection."
+    },
+    {
+      "question": "Is the transition to 'Future Readiness' (Scene 13) production-feasible and grounded?",
+      "observation": "The suggestion of a 'blurred modern office background' risks looking like generic stock footage, which contradicts the goal of being 'truthful' and 'real'.",
+      "suggestion": "Instead of an office transition, show students in a high-stakes but real campus environment, such as a capstone presentation, a career fair, or a professional seminar, to bridge the gap between academia and industry authentically."
+    },
+    {
+      "question": "Is the call-to-action (CTA) sufficiently practical for the target audience?",
+      "observation": "The final line 'Define your digital future' is an abstract concept. High school students and parents usually look for concrete outcomes or a clear welcoming gesture.",
+      "suggestion": "Make the closing narration more inviting and direct. Use a phrase like 'Welcome to NUTN CSIE—start your journey in technology with us' to align with the recruitment goal."
+    }
+  ],
+  "priority_revisions": [
+    "Rewrite narration to remove exaggerated claims ('defining the future') in favor of practical, grounded descriptions.",
+    "Combine the 7 technical domains into 2-3 themed clusters to improve visual pacing and reduce fragmentation.",
+    "Integrate a recurring student character/group to transform the video from a feature list into a student-centric narrative.",
+    "Replace the abstract office background in Scene 13 with authentic career-related campus footage."
+  ],
+  "overall_feedback": "The current plan is technically comprehensive and visually professional, ensuring all key domains of the CSIE department are covered. However, it currently reads like a syllabus rather than a promotional film. The main direction for improvement is to shift from a 'checklist' structure to a 'journey' narrative, while scrubbing the script of marketing clichés to strictly adhere to the 'truthful and grounded' constraint."
+}

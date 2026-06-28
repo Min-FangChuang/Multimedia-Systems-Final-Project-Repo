@@ -1,0 +1,116 @@
+{
+  "project_title": "國立臺南大學資訊工程學系 60 秒形象宣傳影片",
+  "target_audience": [
+    "高中生",
+    "新生",
+    "家長",
+    "一般觀眾"
+  ],
+  "core_message": "Showcase NUTN CSIE as a hub for theoretical excellence and practical innovation, emphasizing core domains like AI, IoT, and Data, while highlighting a collaborative environment that fosters student growth and professional readiness.",
+  "video_length_seconds": 60,
+  "tone": "clear, positive, practical, truthful, grounded",
+  "scene_outline": [
+    {
+      "scene_id": 1,
+      "time_range": "0-4s",
+      "purpose": "Hook and Brand Identity",
+      "key_message": "Introduction to National University of Tainan CSIE."
+    },
+    {
+      "scene_id": 2,
+      "time_range": "4-8s",
+      "purpose": "Foundational Skills",
+      "key_message": "Emphasis on strong programming foundations."
+    },
+    {
+      "scene_id": 3,
+      "time_range": "8-12s",
+      "purpose": "AI and Machine Learning",
+      "key_message": "Exploring the frontiers of Artificial Intelligence."
+    },
+    {
+      "scene_id": 4,
+      "time_range": "12-16s",
+      "purpose": "Data Science",
+      "key_message": "Cultivating the ability to analyze and leverage big data."
+    },
+    {
+      "scene_id": 5,
+      "time_range": "16-20s",
+      "purpose": "Systems and Networking",
+      "key_message": "Understanding the infrastructure of modern computing."
+    },
+    {
+      "scene_id": 6,
+      "time_range": "20-24s",
+      "purpose": "IoT and Hardware",
+      "key_message": "Bridging software and the physical world via IoT."
+    },
+    {
+      "scene_id": 7,
+      "time_range": "24-28s",
+      "purpose": "Image Processing",
+      "key_message": "Innovation in visual computing and image processing."
+    },
+    {
+      "scene_id": 8,
+      "time_range": "28-32s",
+      "purpose": "Theory and Practice Balance",
+      "key_message": "Integrating academic rigor with practical application."
+    },
+    {
+      "scene_id": 9,
+      "time_range": "32-36s",
+      "purpose": "Project Implementation",
+      "key_message": "Hands-on experience through capstone projects."
+    },
+    {
+      "scene_id": 10,
+      "time_range": "36-40s",
+      "purpose": "Learning Environment",
+      "key_message": "Modern labs and resources for technical growth."
+    },
+    {
+      "scene_id": 11,
+      "time_range": "40-44s",
+      "purpose": "Teamwork",
+      "key_message": "Collaboration and peer learning in a supportive community."
+    },
+    {
+      "scene_id": 12,
+      "time_range": "44-48s",
+      "purpose": "Student Development",
+      "key_message": "Holistic growth and diverse student opportunities."
+    },
+    {
+      "scene_id": 13,
+      "time_range": "48-52s",
+      "purpose": "Future Readiness",
+      "key_message": "Preparing students for dynamic careers in technology."
+    },
+    {
+      "scene_id": 14,
+      "time_range": "52-56s",
+      "purpose": "Recruitment Call",
+      "key_message": "An invitation to join the NUTN CSIE community."
+    },
+    {
+      "scene_id": 15,
+      "time_range": "56-60s",
+      "purpose": "Closing and Branding",
+      "key_message": "Final logo and call to action for NUTN CSIE."
+    }
+  ],
+  "agent_task_list": [
+    "script agent",
+    "visual agent",
+    "reviewer agent"
+  ],
+  "asset_policy": "self-made or openly licensed materials only",
+  "review_items": [
+    "length",
+    "truthfulness",
+    "copyright",
+    "portrait rights"
+  ]
+}

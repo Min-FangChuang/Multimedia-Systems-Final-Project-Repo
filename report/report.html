@@ -1,0 +1,434 @@
+<h1 id="多代理人影音生成工作流程報告">多代理人影音生成工作流程報告</h1>
+<h2 id="專案目標">專案目標</h2>
+<p>本專案以 <code>Hermes Agent</code>
+為核心，設計一套可追蹤、可分工、可重現的多代理人 workflow，用來產生
+<code>國立臺南大學資訊工程學系 60 秒形象宣傳影片</code>
+的腳本規劃。整體目標不是直接生成影片檔，而是先建立一套清楚的代理人協作流程，將主題需求、場景規劃、文字腳本、視覺設計、優化建議與最終整合結果分階段完成，並保留完整的
+handoff 與 execution trace，作為作業成果與後續影片製作依據。</p>
+<h2 id="執行環境">執行環境</h2>
+<p>本專案的執行環境如下：</p>
+<ul>
+<li>作業系統：Windows</li>
+<li>執行平台：Hermes CLI</li>
+<li>呼叫方式：<code>hermes chat -Q -q "&lt;prompt&gt;"</code></li>
+<li>串接腳本：<code>hermes_orchestrator.py</code></li>
+<li>輔助 baseline
+腳本：<code>baseline/single_agent_baseline.py</code></li>
+<li>輸出格式：JSON handoff、Markdown trace、baseline JSON</li>
+</ul>
+<p>也就是說，本 workflow 並不是概念性設計，而是由 Python
+腳本在本機環境中實際呼叫 Hermes CLI，完成多代理人的 prompt
+執行、資料傳遞與結果整合。</p>
+<h2 id="系統架構概念">系統架構概念</h2>
+<p>本 workflow 採用線性多代理人流程，由 Python 腳本
+<code>hermes_orchestrator.py</code> 負責調度。每個 agent 都有獨立的
+prompt 與固定輸出 schema。各階段輸出會被存成 JSON handoff 檔，供後續相關
+agent 讀取與使用。整體流程如下：</p>
+<p><code>Planner Agent -&gt; Script Agent -&gt; Visual Agent -&gt; Reviewer Agent -&gt; Finalizer Agent</code></p>
+<p>其中：</p>
+<ul>
+<li><code>Planner Agent</code> 負責建立影片的整體場景骨架。</li>
+<li><code>Script Agent</code> 讀取 planner
+輸出後，在既有場景骨架上撰寫旁白與字幕。</li>
+<li><code>Visual Agent</code> 讀取 planner 與 script
+輸出後，在相同場景骨架上補上 visual direction。</li>
+<li><code>Reviewer Agent</code> 會綜合讀取 planner、script、visual
+三者輸出，不做審查判定，而是提出 5 個優化問題與改善方向。</li>
+<li><code>Finalizer Agent</code> 讀取前面各階段輸出，根據 reviewer
+的建議輸出最終整合腳本。</li>
+</ul>
+<p>這種拆分方式可以避免單一 prompt
+同時處理太多任務，也讓每一階段的責任邊界更清楚。</p>
+<h2 id="agent-設計">Agent 設計</h2>
+<h3 id="planner-agent">1. Planner Agent</h3>
+<p>Planner Agent
+的任務是把使用者輸入的主題、受眾、核心訊息與影片長度，轉換成高層次的場景規劃。它不直接撰寫旁白與分鏡細節，而是輸出：</p>
+<ul>
+<li><code>project_title</code></li>
+<li><code>target_audience</code></li>
+<li><code>core_message</code></li>
+<li><code>video_length_seconds</code></li>
+<li><code>tone</code></li>
+<li><code>scene_outline</code></li>
+<li><code>agent_task_list</code></li>
+</ul>
+<p>其中 <code>scene_outline</code> 是整套 workflow 的骨架，每個 scene
+包含：</p>
+<ul>
+<li><code>scene_id</code></li>
+<li><code>time_range</code></li>
+<li><code>purpose</code></li>
+<li><code>key_message</code></li>
+</ul>
+<p>Planner Agent 的 prompt 也明確限制：</p>
+<ul>
+<li>總長度維持 60 秒</li>
+<li>場景應保持高層次規劃</li>
+<li>場景節奏大約以 3 到 5 秒為單位</li>
+<li>不負責寫完整旁白、字幕或詳細 shot list</li>
+</ul>
+<p>因此 planner 的定位比較像導演前期規劃者，而不是直接寫完所有內容的
+agent。</p>
+<p>對應 schema 概念如下：</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;project_title&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span><span class="fu">,</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;target_audience&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;string&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;core_message&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span><span class="fu">,</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;video_length_seconds&quot;</span><span class="fu">:</span> <span class="dv">60</span><span class="fu">,</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;tone&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span><span class="fu">,</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;scene_outline&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;scene_id&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;time_range&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span><span class="fu">,</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;purpose&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span><span class="fu">,</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;key_message&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<h3 id="script-agent">2. Script Agent</h3>
+<p>Script Agent 的任務是承接 planner 的
+<code>scene_outline</code>，將每個 scene
+轉換為文字內容。它輸出的重點是：</p>
+<ul>
+<li><code>narration</code></li>
+<li><code>subtitle</code></li>
+<li><code>estimated_seconds</code></li>
+</ul>
+<p>Script Agent 的 prompt 特別要求：</p>
+<ul>
+<li>必須沿用 planner 定義的 scene 數量、順序與時間範圍</li>
+<li>不可自行新增、合併、刪除或重排場景</li>
+<li>文字必須自然、精簡、適合對應秒數</li>
+</ul>
+<p>也就是說，Script Agent 只負責「把 planner
+的場景骨架寫成可講出口的腳本」，而不負責更動結構。</p>
+<p>對應 schema 概念如下：</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;project_title&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span><span class="fu">,</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;voice_tone&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span><span class="fu">,</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;estimated_total_seconds&quot;</span><span class="fu">:</span> <span class="dv">60</span><span class="fu">,</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;scenes&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;scene_id&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;time_range&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span><span class="fu">,</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;scene_goal&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span><span class="fu">,</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;narration&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span><span class="fu">,</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;subtitle&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span><span class="fu">,</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;estimated_seconds&quot;</span><span class="fu">:</span> <span class="st">&quot;number&quot;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<h3 id="visual-agent">3. Visual Agent</h3>
+<p>Visual Agent 會讀取 planner 與 script
+的結果，在相同場景架構下補上視覺設計。它的輸出包含：</p>
+<ul>
+<li><code>storyboard</code></li>
+<li><code>shots</code></li>
+<li><code>asset_list</code></li>
+<li><code>capture_notes</code></li>
+</ul>
+<p>Visual Agent
+的定位不是自由發揮另一支新影片，而是把既有腳本具象化，回答「這段要拍什麼、怎麼呈現、需要哪些素材」。</p>
+<p>此外，prompt 中也要求：</p>
+<ul>
+<li>必須維持與 planner 相同的 scene 數量、順序與時間範圍</li>
+<li>視覺內容要能支持 scene goal 與 narration</li>
+<li>若有拍攝風險、安全或授權問題，要寫在 <code>capture_notes</code></li>
+</ul>
+<p>因此 visual 的角色比較接近視覺設計師與分鏡輔助規劃者。</p>
+<p>對應 schema 概念如下：</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;style_direction&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span><span class="fu">,</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;scenes&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;scene_id&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;time_range&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span><span class="fu">,</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;storyboard&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span><span class="fu">,</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;shots&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;string&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;asset_list&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;string&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;capture_notes&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<h3 id="reviewer-agent">4. Reviewer Agent</h3>
+<p>Reviewer Agent 的任務是擔任優化者。它會同時讀取 planner、script 與
+visual 的結果，找出當前 workflow 的可改善之處。</p>
+<p>它的輸出結構包含：</p>
+<ul>
+<li><code>optimization_questions</code></li>
+<li><code>priority_revisions</code></li>
+<li><code>overall_feedback</code></li>
+</ul>
+<p>其中 <code>optimization_questions</code> 固定要求 5
+題，每題都要包含：</p>
+<ul>
+<li><code>question</code></li>
+<li><code>observation</code></li>
+<li><code>suggestion</code></li>
+</ul>
+<p>這種設計的目的是讓 reviewer 不只是指出問題，而是用「問題 -&gt; 觀察
+-&gt; 建議」的方式給 finalizer 可以直接採納的修改方向。prompt
+也要求至少有一題要檢查 wording 是否誇大、是否超出可支持的證據範圍。</p>
+<p>換句話說，reviewer 的定位是優化型代理人，而不是裁判型代理人。</p>
+<p>對應 schema 概念如下：</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;optimization_questions&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;question&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span><span class="fu">,</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;observation&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span><span class="fu">,</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;suggestion&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;priority_revisions&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;string&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;overall_feedback&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<h3 id="finalizer-agent">5. Finalizer Agent</h3>
+<p>Finalizer Agent 的任務是整合所有前面 agent 的成果，並優先吸收
+reviewer 的優化建議。它的輸出包含：</p>
+<ul>
+<li><code>project_title</code></li>
+<li><code>final_summary</code></li>
+<li><code>applied_improvements</code></li>
+<li><code>final_script</code></li>
+</ul>
+<p>其中 <code>final_script</code> 是最終整合腳本，每個 scene
+必須同時包含：</p>
+<ul>
+<li><code>narration</code></li>
+<li><code>subtitle</code></li>
+<li><code>visual</code></li>
+</ul>
+<p>Finalizer Agent 的 prompt 特別限制：</p>
+<ul>
+<li>必須沿用 planner 的 scene 數量、順序與時間範圍</li>
+<li>不可 merge、split、remove、reorder scenes</li>
+<li>必須在 <code>applied_improvements</code> 中說明採用了哪些 reviewer
+建議</li>
+</ul>
+<p>因此 finalizer
+的職責不是重新規劃影片，而是在既有架構中完成修稿與整合。</p>
+<p>對應 schema 概念如下：</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;project_title&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span><span class="fu">,</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;final_summary&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span><span class="fu">,</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;applied_improvements&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;string&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;final_script&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;scene_id&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;time_range&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span><span class="fu">,</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;narration&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span><span class="fu">,</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;subtitle&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span><span class="fu">,</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;visual&quot;</span><span class="fu">:</span> <span class="st">&quot;string&quot;</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<h2 id="prompt-設計方法">Prompt 設計方法</h2>
+<p>本專案的 prompt 設計採用「角色 + 職責 + 輸出要求」三段式結構。每個
+agent prompt 都包含：</p>
+<ol type="1">
+<li><code>You are the ... Agent</code></li>
+<li><code>Responsibilities</code></li>
+<li><code>Output Requirements</code></li>
+</ol>
+<p>這種寫法的好處是：</p>
+<ul>
+<li>先建立 agent 身分與任務邊界</li>
+<li>再限制它要做什麼、不該做什麼</li>
+<li>最後配合 schema 指定輸出格式</li>
+</ul>
+<p>除了 <code>agents/*.md</code> 中的人類可讀 prompt
+之外，程式也會在執行時自動把以下資訊加進完整 prompt：</p>
+<ul>
+<li>agent description</li>
+<li>required output schema</li>
+<li>user brief</li>
+<li>available handoff</li>
+</ul>
+<p>因此 Hermes
+實際收到的是一份完整的結構化指令，而不只是單一段自然語言。</p>
+<h2 id="agent-之間的溝通方式">Agent 之間的溝通方式</h2>
+<p>本 workflow 的 agent 溝通不是直接多輪對話，而是透過
+<code>handoff/*.json</code> 進行資料交換。流程如下：</p>
+<ol type="1">
+<li><code>Planner Agent</code> 產出
+<code>01_planner_output.json</code></li>
+<li><code>Script Agent</code> 讀取 planner 輸出後，產出
+<code>02_script_output.json</code></li>
+<li><code>Visual Agent</code> 讀取 planner 與 script 輸出後，產出
+<code>03_visual_output.json</code></li>
+<li><code>Reviewer Agent</code> 讀取 planner、script、visual
+三者後，產出 <code>04_reviewer_feedback.json</code></li>
+<li><code>Finalizer Agent</code> 讀取所有先前輸出後，產出
+<code>05_final_plan.json</code></li>
+</ol>
+<p>這種方法的優點有三個：</p>
+<ul>
+<li>每個階段的中間結果都能保存，方便檢查與 debug</li>
+<li>每個 agent 的責任邊界清楚，不會互相覆蓋</li>
+<li>execution trace 可完整記錄 prompt 與
+output，符合多代理人作業要求</li>
+</ul>
+<h2 id="python-串接流程">Python 串接流程</h2>
+<p><code>hermes_orchestrator.py</code> 是整套 workflow
+的執行核心。它主要負責以下工作：</p>
+<h3 id="定義-agent-規格">1. 定義 agent 規格</h3>
+<p>程式中的 <code>AGENT_SPECS</code> 會定義每個 agent：</p>
+<ul>
+<li><code>key</code></li>
+<li><code>prompt_file</code></li>
+<li><code>output_file</code></li>
+<li><code>schema</code></li>
+<li><code>description</code></li>
+</ul>
+<p>也就是說，這裡決定了每個 agent 要讀哪個
+prompt、輸出到哪個檔案，以及預期的 JSON 結構。</p>
+<h3 id="建立-user-brief">2. 建立 user brief</h3>
+<p>程式會從 CLI 參數建立 <code>user_brief</code>，內容包含：</p>
+<ul>
+<li><code>project_title</code></li>
+<li><code>topic</code></li>
+<li><code>target_audience</code></li>
+<li><code>core_message</code></li>
+<li><code>tone</code></li>
+<li><code>video_length_seconds</code></li>
+<li><code>platform</code></li>
+<li><code>constraints</code></li>
+</ul>
+<p>這份 brief 會被提供給每一個 agent，作為整個 workflow
+的共同任務背景。</p>
+<h3 id="組合完整-prompt">3. 組合完整 prompt</h3>
+<p><code>compose_agent_input()</code> 會把以下內容整合成一份完整
+prompt：</p>
+<ul>
+<li><code>agents/*.md</code> 的文字 prompt</li>
+<li><code>required_output_schema</code></li>
+<li><code>user_brief</code></li>
+<li><code>available_handoff</code></li>
+</ul>
+<p>因此每個 agent 都能同時看到：</p>
+<ul>
+<li>自己的角色說明</li>
+<li>該輸出的格式</li>
+<li>使用者需求</li>
+<li>上一階段的成果</li>
+</ul>
+<h3 id="呼叫-hermes-cli">4. 呼叫 Hermes CLI</h3>
+<p>目前的 Hermes 呼叫方式是：</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">hermes</span> chat <span class="at">-Q</span> <span class="at">-q</span> <span class="st">&quot;&lt;prompt&gt;&quot;</span></span></code></pre></div>
+<p>Python 會透過 <code>subprocess.run()</code> 執行這個命令，取得 Hermes
+回傳結果，再用 <code>try_extract_json()</code> 解析成 JSON。</p>
+<h3 id="保存-handoff-與-trace">5. 保存 handoff 與 trace</h3>
+<p>每個 agent 執行完成後：</p>
+<ul>
+<li>解析好的 JSON 會存進 <code>handoff/</code></li>
+<li>prompt 與 output 會被寫進
+<code>traces/execution_trace_*.md</code></li>
+</ul>
+<p>這讓整套 workflow 不只是能跑，而是能被回顧、展示與評估。</p>
+<p>其中 trace 的保存方式是：程式在執行 <code>orchestrate()</code>
+時，會先建立一個 <code>trace_lines</code> 清單，依序記錄 user
+brief、每個 agent 的 prompt，以及每個 agent 的 output。等所有 agent
+都完成後，再由 <code>save_trace()</code> 將這些內容合併寫入
+<code>traces/</code> 目錄下的 Markdown 檔案。檔名格式為
+<code>execution_trace_YYYYMMDD_HHMMSS.md</code>，例如本次執行所產生的
+<code>traces/execution_trace_20260628_190122.md</code>。因此 trace
+並不是手動整理的紀錄，而是由系統在執行流程中自動生成的 execution
+log。</p>
+<h2 id="實際執行紀錄">實際執行紀錄</h2>
+<p>本專案實際使用以下命令執行 workflow：</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> hermes_orchestrator.py <span class="at">--title</span> <span class="st">&quot;國立臺南大學資訊工程學系 60 秒形象宣傳影片&quot;</span> <span class="at">--topic</span> <span class="st">&quot;國立臺南大學資訊工程學系（NUTN CSIE）形象宣傳&quot;</span> <span class="at">--audience</span> 高中生 新生 家長 一般觀眾 <span class="at">--message</span> <span class="st">&quot;內容聚焦於資工系學習特色、資訊科技能力培養、理論與實務並重、專題實作、團隊合作、學生發展與新生招生形象，可涵蓋程式設計、人工智慧、資料、系統、網路、影像處理、物聯網等資訊工程領域。內容需簡潔、真實、不誇大，不得虛構師資、設備、排名、錄取分數、招生名額、就業率、競賽成果、研究成果或其他未經證實資訊；若引用官方資訊，應以國立臺南大學資訊工程學系官方公告為準。&quot;</span> <span class="at">--tone</span> <span class="st">&quot;clear, positive, practical, truthful, grounded&quot;</span></span></code></pre></div>
+<p>執行結果顯示 workflow 已成功完成，終端回傳結果為：</p>
+<pre class="text"><code>Done.
+Final plan: handoff/05_final_plan.json
+Trace: traces/execution_trace_20260628_190122.md</code></pre>
+<p>這次執行會產生以下重要成果：</p>
+<ul>
+<li><code>handoff/01_planner_output.json</code></li>
+<li><code>handoff/02_script_output.json</code></li>
+<li><code>handoff/03_visual_output.json</code></li>
+<li><code>handoff/04_reviewer_feedback.json</code></li>
+<li><code>handoff/05_final_plan.json</code></li>
+<li><code>traces/execution_trace_*.md</code></li>
+</ul>
+<p>其中 <code>handoff/05_final_plan.json</code>
+為最終整合腳本，<code>traces/execution_trace_20260628_190122.md</code>
+則保留了本次執行時各 agent 的 prompt 與輸出內容，可作為 execution trace
+與 workflow 驗證依據。</p>
+<h2 id="腳本生成流程">腳本生成流程</h2>
+<p>本專案的腳本不是一次生成，而是逐步收斂：</p>
+<h3 id="階段一主題轉場景">階段一：主題轉場景</h3>
+<p>Planner Agent 先把「台南大學資工系的 60 秒形象宣傳」轉成 60
+秒內的場景骨架，決定每一段的時間與重點訊息。</p>
+<h3 id="階段二場景轉文字">階段二：場景轉文字</h3>
+<p>Script Agent 依據 planner 的 scene
+outline，為每一段補上旁白與字幕，使內容能真正被說出口與被觀眾閱讀。</p>
+<h3 id="階段三文字轉視覺">階段三：文字轉視覺</h3>
+<p>Visual Agent 再根據同樣的 scene
+結構，把每段文字轉成對應的畫面規劃與視覺說明。</p>
+<h3 id="階段四優化檢查">階段四：優化檢查</h3>
+<p>Reviewer Agent 不重新寫腳本，而是檢查：</p>
+<ul>
+<li>語氣是否誇大</li>
+<li>節奏是否過碎</li>
+<li>畫面是否有敘事主線</li>
+<li>內容是否 grounded</li>
+<li>視覺是否可執行</li>
+</ul>
+<p>然後產出 5 個具體的優化問題與修正方向。</p>
+<h3 id="階段五整合修稿">階段五：整合修稿</h3>
+<p>Finalizer Agent 依 reviewer 的建議，將 narration、subtitle、visual
+三者整合成最終版本，同時維持 planner 原本的 scene 結構不變。</p>
+<h2 id="本次-workflow-的特點">本次 workflow 的特點</h2>
+<p>本專案的 workflow 有幾個重要設計重點：</p>
+<ul>
+<li>用 planner 控制整體 scene skeleton，避免後續 agent 各自發散</li>
+<li>用 script 與 visual 分工處理文字與畫面，降低單一 agent 負擔</li>
+<li>用 reviewer 提供具體優化建議，作為 finalizer 修稿依據</li>
+<li>用 finalizer 統一修稿，讓最後輸出變成單一可用腳本</li>
+<li>用 JSON handoff 與 trace 紀錄整個協作過程</li>
+</ul>
+<p>這些設計讓 workflow 更符合多代理人作業要求，也更容易展示「agent
+真的有分工、有 handoff、有 trace」。</p>
+<h2 id="baseline-比較">Baseline 比較</h2>
+<p>為了比較 multi-agent workflow 與單一代理人的差異，本專案另外實作了
+<code>baseline/single_agent_baseline.py</code>，並以與 multi-agent
+相同的 user brief 執行一次單一代理人生成。其輸出結果存放於
+<code>baseline/single_agent_output.json</code>。</p>
+<p>single-agent baseline 的特點是：</p>
+<ul>
+<li>只用一次 prompt 就產生完整 scenes 結果</li>
+<li>輸出速度較快，流程較短</li>
+<li>結果通常較濃縮，場景數量較少</li>
+</ul>
+<p>然而，從本次 baseline 輸出可觀察到幾個限制。首先，single-agent
+結果雖然可以快速生成完整 scene
+規劃，但較容易出現偏通用的宣傳語句，例如「探索科技的無限可能」或「一起定義未來」等，這些
+wording 與本專案要求的 grounded、truthful、non-exaggerated
+目標相比，仍顯得較抽象。其次，single-agent 沒有中間
+handoff，因此無法清楚區分「場景規劃」、「腳本文字」與「視覺設計」是如何形成的，也較難對單一部分進行修正。再次，single-agent
+結果缺乏 reviewer
+角色，因此當內容出現過度宣傳、素材假設過多或節奏不理想時，不容易在流程中被系統性指出與修正。</p>
+<p>相較之下，本專案的 multi-agent workflow 具有幾個明顯優勢：</p>
+<ul>
+<li>planner 先建立 scene skeleton，使後續 agent 能在同一結構上協作</li>
+<li>script 與 visual 分別處理文字與畫面，責任邊界更清楚</li>
+<li>reviewer 會提出 5 個優化問題，使修稿依據更明確</li>
+<li>finalizer 能根據 reviewer 的建議整合出較穩定的最終腳本</li>
+<li>整個流程保留 handoff 與 trace，較適合作為作業評分證據</li>
+</ul>
+<p>因此，single-agent baseline
+適合作為快速產生初稿的方式，但若以本次課程要求來看，multi-agent workflow
+在可追蹤性、可優化性、可說明性與結果控制方面都更具優勢。</p>
+<h2 id="結論">結論</h2>
+<p>本專案建立了一套以 Hermes Agent 為核心的多代理人影音生成
+workflow，將影片企劃拆解成規劃、撰稿、視覺設計、優化與整合五個階段。透過固定
+prompt、結構化 schema、JSON handoff 與 execution trace，本系統能清楚展示
+agent 分工方式、prompt 設計邏輯與最終腳本收斂流程。相較於 single-agent
+一次生成的方式，這套方法更具可追蹤性、可修改性與可說明性，也更適合作為本次課程的多代理人影音生成專題成果。</p>

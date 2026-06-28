@@ -1,0 +1,118 @@
+{
+  "project_title": "國立臺南大學資訊工程學系 60 秒形象宣傳影片",
+  "final_summary": "A grounded, student-centric promotional video for NUTN CSIE. The final script transforms the original 'checklist' of technical domains into a cohesive 'student journey' by introducing a recurring lead student character. Hyperbolic marketing language has been replaced with practical, action-oriented phrasing to adhere to the 'truthful and grounded' requirement. Visuals have been updated to ensure all environments are authentic campus settings, replacing generic stock-style office backgrounds with real academic milestones like capstone presentations.",
+  "applied_improvements": [
+    "Removed hyperbolic phrasing such as 'defining the future' and replaced it with grounded, action-oriented descriptions of AI and digital technology.",
+    "Integrated a recurring student character/group throughout the visuals to create a human-centric narrative thread instead of a montage of assets.",
+    "Replaced the abstract 'blurred office background' in Scene 13 with an authentic campus environment (capstone presentation/career fair) to maintain truthfulness.",
+    "Rewrote the final call-to-action to be more inviting and direct for high school students and parents.",
+    "Ensured strict adherence to the 15-scene structure and time ranges as required by the finalization constraints, while improving the narrative flow within those blocks."
+  ],
+  "final_script": [
+    {
+      "scene_id": 1,
+      "time_range": "0-4s",
+      "narration": "歡迎來到國立臺南大學資訊工程學系。",
+      "subtitle": "國立臺南大學資訊工程學系",
+      "visual": "Cinematic drone shot of National University of Tainan campus, transitioning to a clean close-up of the 'Department of Computer Science and Information Engineering' sign."
+    },
+    {
+      "scene_id": 2,
+      "time_range": "4-8s",
+      "narration": "從紮實的程式設計基礎開始，開啟你的科技之路。",
+      "subtitle": "紮實的程式設計基礎",
+      "visual": "Introduction of the lead student. Over-the-shoulder shot of the student focused on typing in a modern IDE, with a close-up of their hands on a mechanical keyboard."
+    },
+    {
+      "scene_id": 3,
+      "time_range": "8-12s",
+      "narration": "探索人工智慧的應用，實踐科技對生活的改變。",
+      "subtitle": "探索人工智慧應用",
+      "visual": "The lead student interacting with an AI demo on screen (e.g., real-time object detection boxes appearing on a video feed), avoiding generic brain animations."
+    },
+    {
+      "scene_id": 4,
+      "time_range": "12-16s",
+      "narration": "掌握大數據分析，將海量資訊轉化為深刻洞察。",
+      "subtitle": "掌握大數據分析",
+      "visual": "Lead student analyzing a data dashboard (Matplotlib/Tableau) on a large monitor, with shots of clear, illustrative 3D charts."
+    },
+    {
+      "scene_id": 5,
+      "time_range": "16-20s",
+      "narration": "深入理解電腦系統與網路，打造數位世界的基石。",
+      "subtitle": "深入電腦系統與網路",
+      "visual": "Lead student in the network lab, panning shot of server racks with blinking LEDs and a close-up of the student plugging in a network cable."
+    },
+    {
+      "scene_id": 6,
+      "time_range": "20-24s",
+      "narration": "透過物聯網技術，將軟體創意轉化為實體應用。",
+      "subtitle": "物聯網：軟硬體整合",
+      "visual": "Lead student working with an Arduino/Raspberry Pi on a breadboard, showing a physical sensor or LED reacting to the code they just wrote."
+    },
+    {
+      "scene_id": 7,
+      "time_range": "24-28s",
+      "narration": "在影像處理中尋找創新，開拓視覺運算的視野。",
+      "subtitle": "影像處理與視覺運算",
+      "visual": "Lead student using image processing software; split-screen showing an original image transitioning into an edge-detected or segmented version."
+    },
+    {
+      "scene_id": 8,
+      "time_range": "28-32s",
+      "narration": "理論深耕與實務並重，讓知識在應用中昇華。",
+      "subtitle": "理論深耕，實務並重",
+      "visual": "Fast cut between a professor explaining a formula on a whiteboard and the lead student implementing that same logic in the lab."
+    },
+    {
+      "scene_id": 9,
+      "time_range": "32-36s",
+      "narration": "在專題實作中解決真實問題，鍛鍊專業開發能力。",
+      "subtitle": "專題實作，解決問題",
+      "visual": "Medium shot of the lead student collaborating with a small group of peers around a laptop, discussing a functioning project prototype."
+    },
+    {
+      "scene_id": 10,
+      "time_range": "36-40s",
+      "narration": "完善的實驗設備與學習資源，支持你的技術成長。",
+      "subtitle": "現代化學習環境",
+      "visual": "Wide-angle pan of a clean, modern computer lab showcasing high-performance workstations, with the lead student visible in the background."
+    },
+    {
+      "scene_id": 11,
+      "time_range": "40-44s",
+      "narration": "與夥伴共同協作，在團隊學習中快速成長。",
+      "subtitle": "團隊合作，共同成長",
+      "visual": "Candid, warm shot of the lead student and peers laughing and discussing a solution in a student common area."
+    },
+    {
+      "scene_id": 12,
+      "time_range": "44-48s",
+      "narration": "豐富的發展機會，陪伴你探索多元的個人潛能。",
+      "subtitle": "全方位學生發展",
+      "visual": "Montage of the lead student participating in a hackathon, attending a technical seminar, and receiving a certificate."
+    },
+    {
+      "scene_id": 13,
+      "time_range": "48-52s",
+      "narration": "為動態的科技產業做好準備，迎接職涯挑戰。",
+      "subtitle": "準備迎接科技職涯",
+      "visual": "Hero shot of the lead student confidently presenting their capstone project to a panel of professors or interacting with a recruiter at a campus career fair."
+    },
+    {
+      "scene_id": 14,
+      "time_range": "52-56s",
+      "narration": "這裡有你想探索的未來，歡迎加入南大資工。",
+      "subtitle": "歡迎加入南大資工",
+      "visual": "The lead student and their group of friends smiling and waving warmly toward the camera in a welcoming campus corridor."
+    },
+    {
+      "scene_id": 15,
+      "time_range": "56-60s",
+      "narration": "國立臺南大學資訊工程學系，開啟你的科技旅程。",
+      "subtitle": "國立臺南大學資訊工程學系",
+      "visual": "Clean brand-colored background with an animated reveal of the NUTN CSIE logo and a clear text overlay of the official department website URL."
+    }
+  ]
+}

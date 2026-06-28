@@ -1,0 +1,221 @@
+{
+  "style_direction": "Modern, tech-forward, and grounded. The visual style employs a mix of cinematic B-roll (campus and labs), clean screen recordings of actual code/data, and candid, positive shots of student collaboration. Lighting is bright and natural to evoke a welcoming academic environment. Pacing is brisk with cuts every 3-4 seconds to maintain energy, using subtle motion graphics for subtitles and transitions to keep the flow professional and cohesive.",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "time_range": "0-4s",
+      "storyboard": "Establish the identity of NUTN CSIE with a grand opening. Start with an aerial view of the campus to provide scale, transitioning to the department's signage.",
+      "shots": [
+        "Cinematic drone shot of National University of Tainan campus",
+        "Close-up of the 'Department of Computer Science and Information Engineering' sign"
+      ],
+      "asset_list": [
+        "Campus aerial footage",
+        "High-resolution photo/video of CSIE entrance sign",
+        "NUTN CSIE Logo (PNG/Vector)"
+      ],
+      "capture_notes": "Ensure drone flight complies with campus regulations. Use a gimbal for smooth movement on the signage shot."
+    },
+    {
+      "scene_id": 2,
+      "time_range": "4-8s",
+      "storyboard": "Focus on the starting point of the journey: coding. Show a student's focused expression and the tangible act of writing code to emphasize 'foundation'.",
+      "shots": [
+        "Over-the-shoulder shot of a student typing in a modern IDE (e.g., VS Code)",
+        "Close-up of fingers typing on a mechanical keyboard",
+        "Screen recording of a clean C++/Python code snippet being written"
+      ],
+      "asset_list": [
+        "Student actor",
+        "IDE screen recording",
+        "B-roll of a computer lab environment"
+      ],
+      "capture_notes": "Avoid showing any sensitive data on screens. Use a neutral, professional-looking code example."
+    },
+    {
+      "scene_id": 3,
+      "time_range": "8-12s",
+      "storyboard": "Visualize AI through a blend of software interfaces and conceptual results, moving from raw data to an AI output.",
+      "shots": [
+        "Screen recording of a Machine Learning model training (e.g., loss curve moving)",
+        "Shot of an AI application demo (e.g., object detection boxes appearing on a video feed)"
+      ],
+      "asset_list": [
+        "ML training UI recording",
+        "AI demo video clip (e.g., OpenCV or TensorFlow demo)"
+      ],
+      "capture_notes": "Focus on real software outputs rather than generic stock 'brain' animations to maintain the 'truthful' tone."
+    },
+    {
+      "scene_id": 4,
+      "time_range": "12-16s",
+      "storyboard": "Show the transformation of data. Use visual evidence of analysis—graphs and dashboards—to represent 'insight'.",
+      "shots": [
+        "Close-up of a data dashboard (e.g., Matplotlib, Tableau, or PowerBI)",
+        "Fast montage of data tables transitioning into a clean 3D bar chart"
+      ],
+      "asset_list": [
+        "Data visualization screen recordings",
+        "Sample dataset charts"
+      ],
+      "capture_notes": "Ensure the data displayed is illustrative and clear; avoid overly cluttered spreadsheets."
+    },
+    {
+      "scene_id": 5,
+      "time_range": "16-20s",
+      "storyboard": "Shift to the physical infrastructure. Highlight the 'foundation' of the digital world through hardware and networking gear.",
+      "shots": [
+        "Panning shot of a server rack with blinking LEDs",
+        "Close-up of a network cable (RJ45) being plugged into a switch",
+        "Wide shot of the network lab"
+      ],
+      "asset_list": [
+        "B-roll of server room/network lab",
+        "Close-up footage of networking hardware"
+      ],
+      "capture_notes": "Ensure server room lighting is balanced to avoid harsh glares from LEDs."
+    },
+    {
+      "scene_id": 6,
+      "time_range": "20-24s",
+      "storyboard": "Demonstrate the bridge between software and hardware. Show a physical device responding to code.",
+      "shots": [
+        "Close-up of an Arduino/Raspberry Pi with blinking LEDs and jumper wires",
+        "A small IoT-enabled device (e.g., a sensor or mini-robot) reacting to a command",
+        "Student adjusting a circuit on a breadboard"
+      ],
+      "asset_list": [
+        "IoT hardware (Arduino/Raspberry Pi)",
+        "B-roll of student hardware prototyping"
+      ],
+      "capture_notes": "Safety check: Ensure all wiring is tidy to avoid short circuits during filming."
+    },
+    {
+      "scene_id": 7,
+      "time_range": "24-28s",
+      "storyboard": "Visual computing emphasis. Use a 'before and after' or 'process' visual to show image manipulation.",
+      "shots": [
+        "Split-screen: Original image on left, edge-detected/segmented image on right",
+        "Screen recording of a visual computing software interface"
+      ],
+      "asset_list": [
+        "Image processing demo clips",
+        "Software UI screen recordings"
+      ],
+      "capture_notes": "Use high-contrast images for the processing demo so the effect is obvious to the viewer."
+    },
+    {
+      "scene_id": 8,
+      "time_range": "28-32s",
+      "storyboard": "Create a visual contrast between theory and practice. Quick cuts between the classroom and the lab.",
+      "shots": [
+        "Shot of a professor writing a complex algorithm/formula on a whiteboard",
+        "Quick cut to a student implementing that same logic on a computer"
+      ],
+      "asset_list": [
+        "Classroom B-roll",
+        "Lab B-roll",
+        "Whiteboard footage"
+      ],
+      "capture_notes": "The transition should be snappy to emphasize the 'integration' of the two modes."
+    },
+    {
+      "scene_id": 9,
+      "time_range": "32-36s",
+      "storyboard": "Show the culmination of learning. Focus on student-led projects and the problem-solving process.",
+      "shots": [
+        "Medium shot of a group of students discussing a project around a laptop",
+        "Close-up of a finished student project (e.g., a custom app interface or a functioning prototype)"
+      ],
+      "asset_list": [
+        "B-roll of student project groups",
+        "Footage of actual student-made applications"
+      ],
+      "capture_notes": "Capture authentic interactions; avoid overly staged 'posing'."
+    },
+    {
+      "scene_id": 10,
+      "time_range": "36-40s",
+      "storyboard": "Showcase the environment. Use wide shots to highlight the quality and availability of resources.",
+      "shots": [
+        "Wide-angle pan of a modern, well-equipped computer lab",
+        "Close-up of high-performance monitors and workstations"
+      ],
+      "asset_list": [
+        "Wide shots of university labs",
+        "Equipment B-roll"
+      ],
+      "capture_notes": "Ensure the lab is clean and organized before shooting."
+    },
+    {
+      "scene_id": 11,
+      "time_range": "40-44s",
+      "storyboard": "Focus on the human element. Emphasize peer-to-peer learning and a supportive community.",
+      "shots": [
+        "Candid shot of two students pointing at a screen and discussing a solution",
+        "Medium shot of students laughing/collaborating in a common area"
+      ],
+      "asset_list": [
+        "Candid B-roll of student interaction"
+      ],
+      "capture_notes": "Use a shallow depth of field to focus on the emotions and expressions of the students."
+    },
+    {
+      "scene_id": 12,
+      "time_range": "44-48s",
+      "storyboard": "Montage of growth. Show diverse activities beyond just coding to represent 'holistic development'.",
+      "shots": [
+        "Short clips of students attending a seminar, a hackathon, or a technical workshop",
+        "Shot of a student receiving a certificate or presenting a poster"
+      ],
+      "asset_list": [
+        "Archival footage of department events",
+        "Workshop/Seminar B-roll"
+      ],
+      "capture_notes": "Fast-paced montage; ensure visual diversity in the clips."
+    },
+    {
+      "scene_id": 13,
+      "time_range": "48-52s",
+      "storyboard": "Bridge the gap to the professional world. Transition from a student look to a 'ready-for-industry' vibe.",
+      "shots": [
+        "Hero shot: A student walking confidently toward the camera in the campus corridor",
+        "Subtle overlay/transition to a blurred modern office background"
+      ],
+      "asset_list": [
+        "Student 'hero' shot",
+        "Stock/B-roll of a professional tech office (neutral/blurred)"
+      ],
+      "capture_notes": "Use a slow-motion effect for the hero shot to add a sense of confidence and aspiration."
+    },
+    {
+      "scene_id": 14,
+      "time_range": "52-56s",
+      "storyboard": "The open invitation. Use friendly, welcoming visuals to attract new students.",
+      "shots": [
+        "Group shot of several students smiling and gesturing 'welcome' or waving toward the camera",
+        "Close-up of a smiling student inviting the viewer"
+      ],
+      "asset_list": [
+        "Group B-roll of students",
+        "Close-up 'welcoming' shots"
+      ],
+      "capture_notes": "Ensure the lighting is warm and the expressions are genuine."
+    },
+    {
+      "scene_id": 15,
+      "time_range": "56-60s",
+      "storyboard": "Strong brand closure. A clean, professional logo animation with a clear call to action.",
+      "shots": [
+        "Fade to brand-colored background (e.g., NUTN blue/white)",
+        "Animated reveal of the NUTN CSIE logo",
+        "Text overlay: 'Join Us' and the official department website URL"
+      ],
+      "asset_list": [
+        "Animated NUTN CSIE Logo",
+        "Motion graphics template for URL/CTA"
+      ],
+      "capture_notes": "Ensure the logo animation is smooth and the text is highly legible for all viewers."
+    }
+  ]
+}
