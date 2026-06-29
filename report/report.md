@@ -417,6 +417,12 @@ Finalizer Agent 依 reviewer 的建議，將 narration、subtitle、visual 三�
 
 為了比較 multi-agent workflow 與單一代理人的差異，本專案另外實作了 `baseline/single_agent_baseline.py`，並以與 multi-agent 相同的 user brief 執行一次單一代理人生成。其輸出結果存放於 `baseline/single_agent_output.json`。
 
+本次 baseline 使用的執行指令如下：
+
+```bash
+python baseline/single_agent_baseline.py --title "國立臺南大學資訊工程學系 60 秒形象宣傳影片" --topic "國立臺南大學資訊工程學系（NUTN CSIE）形象宣傳" --audience 高中生 新生 家長 一般觀眾 --message "內容聚焦於資工系學習特色、資訊科技能力培養、理論與實務並重、專題實作、團隊合作、學生發展與新生招生形象，可涵蓋程式設計、人工智慧、資料、系統、網路、影像處理、物聯網等資訊工程領域。內容需簡潔、真實、不誇大，不得虛構師資、設備、排名、錄取分數、招生名額、就業率、競賽成果、研究成果或其他未經證實資訊；若引用官方資訊，應以國立臺南大學資訊工程學系官方公告為準。" --tone "clear, positive, practical, truthful, grounded"
+```
+
 single-agent baseline 的特點是：
 
 - 只用一次 prompt 就產生完整 scenes 結果

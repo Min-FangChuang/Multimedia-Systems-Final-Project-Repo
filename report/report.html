@@ -401,6 +401,9 @@ outline，為每一段補上旁白與字幕，使內容能真正被說出口與�
 <code>baseline/single_agent_baseline.py</code>，並以與 multi-agent
 相同的 user brief 執行一次單一代理人生成。其輸出結果存放於
 <code>baseline/single_agent_output.json</code>。</p>
+<p>本次 baseline 使用的執行指令如下：</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> baseline/single_agent_baseline.py <span class="at">--title</span> <span class="st">&quot;國立臺南大學資訊工程學系 60 秒形象宣傳影片&quot;</span> <span class="at">--topic</span> <span class="st">&quot;國立臺南大學資訊工程學系（NUTN CSIE）形象宣傳&quot;</span> <span class="at">--audience</span> 高中生 新生 家長 一般觀眾 <span class="at">--message</span> <span class="st">&quot;內容聚焦於資工系學習特色、資訊科技能力培養、理論與實務並重、專題實作、團隊合作、學生發展與新生招生形象，可涵蓋程式設計、人工智慧、資料、系統、網路、影像處理、物聯網等資訊工程領域。內容需簡潔、真實、不誇大，不得虛構師資、設備、排名、錄取分數、招生名額、就業率、競賽成果、研究成果或其他未經證實資訊；若引用官方資訊，應以國立臺南大學資訊工程學系官方公告為準。&quot;</span> <span class="at">--tone</span> <span class="st">&quot;clear, positive, practical, truthful, grounded&quot;</span></span></code></pre></div>
 <p>single-agent baseline 的特點是：</p>
 <ul>
 <li>只用一次 prompt 就產生完整 scenes 結果</li>
